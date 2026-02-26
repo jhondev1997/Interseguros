@@ -28,7 +28,7 @@ class ApiClient {
   /**
    * Obtener token JWT del API de Node.js (via proxy)
    */
-  async getNodeToken(): Promise<string> {
+  async getNodeToken(): Promise<string | null> {
     if (this.nodeToken) return this.nodeToken;
 
     try {
