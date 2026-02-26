@@ -27,7 +27,7 @@ Sistema distribuido de alto rendimiento para procesamiento de matrices mediante 
 ### 1. Clonar y Preparar el Proyecto
 
 ```bash
-cd Interseguros
+cd 'la ruta del proyecto donde esté alojado'
 ```
 
 ### 2. Configurar Variables de Entorno
