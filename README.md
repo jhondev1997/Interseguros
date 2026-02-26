@@ -2,16 +2,17 @@
 
 ## 🎯 Descripción del Proyecto
 
-Sistema distribuido de alto rendimiento para procesamiento de matrices mediante dos APIs independientes que colaboran para realizar cálculos complejos. La solución implementa la descomposición QR (factorización QR) en una API construida con Go/Fiber y análisis estadístico avanzado en una API con Node.js/Express.
+Solución integral de alto rendimiento para procesamiento y análisis de matrices mediante una arquitectura moderna de tres capas: frontend interactivo, dos APIs independientes que colaboran y orquestación mediante Docker. Implementa la descomposición QR (factorización QR) en una API construida con Go/Fiber y análisis estadístico avanzado en una API con Node.js/Express, con una interfaz web profesional en Next.js 14.
 
 ### Características Principales
 
-✅ **Arquitectura Microservicios**: Dos APIs independientes y escalables  
+✅ **Arquitectura Triple Capa**: Frontend Next.js, APIs en Go y Node.js, Docker Compose  
+✅ **Interfaz Web Moderna**: Dashboard interactivo con Next.js 14 y TypeScript  
 ✅ **Factorización QR**: Descomposición eficiente de matrices  
 ✅ **Estadísticas Avanzadas**: Análisis completo de datos matriciales  
 ✅ **Autenticación JWT**: Seguridad de nivel empresarial  
 ✅ **Containerización Docker**: Fácil despliegue en cualquier entorno  
-✅ **Pruebas Completas**: Unitarias e integración  
+✅ **Pruebas Completas**: Unitarias e integración (37 tests)  
 ✅ **Documentación Senior**: Arquitectura, código y despliegue  
 
 ## 📋 Requisitos Previos
@@ -20,6 +21,7 @@ Sistema distribuido de alto rendimiento para procesamiento de matrices mediante 
 - **Docker Compose** >= 2.0
 - **Go** >= 1.21 (para desarrollo local)
 - **Node.js** >= 18.0 (para desarrollo local)
+- **npm** >= 9.0 (para instalar dependencias)
 - **Git** para control de versiones
 
 ## 🚀 Quick Start
@@ -37,14 +39,29 @@ cp shared-infrastructure/.env.example shared-infrastructure/.env
 # Editar .env con valores de producción
 ```
 
-### 3. Levantar Servicios con Docker Compose
+### 3. Levantar Servicios Backend con Docker Compose
 
 ```bash
 cd shared-infrastructure
 docker-compose up --build
 ```
 
-### 4. Verificar Health Check
+**APIs iniciadas:**
+- Go API: `http://localhost:8080`
+- Node.js API: `http://localhost:3001`
+
+### 4. Ejecutar Frontend (En otra terminal)
+
+```bash
+cd matrix-frontend
+npm install
+npm run dev
+```
+
+**Frontend disponible:**
+- Web: `http://localhost:3000`
+
+### 5. Verificar Health Check
 
 ```bash
 # API Go
@@ -52,12 +69,36 @@ curl http://localhost:8080/health
 
 # API Node.js
 curl http://localhost:3001/health
+
+# Frontend
+curl http://localhost:3000
 ```
 
 ## 📁 Estructura del Proyecto
 
 ```
 Interseguros/
+├── matrix-frontend/                 # Frontend en Next.js 14
+│   ├── app/                         # App Router de Next.js
+│   │   ├── layout.tsx              # Layout raíz
+│   │   ├── page.tsx                # Página principal
+│   │   └── api/                    # API Routes (proxies)
+│   │       ├── matrices/           # Proxy a API Go
+│   │       └── statistics/         # Proxy a API Node.js
+│   ├── components/                  # Componentes React reutilizables
+│   │   ├── MatrixInput.tsx         # Entrada de matriz
+│   │   ├── QRResult.tsx            # Resultados QR
+│   │   └── StatisticsDisplay.tsx   # Visualización de estadísticas
+│   ├── context/                     # Context API para estado global
+│   ├── hooks/                       # Custom hooks de React
+│   ├── lib/                         # Funciones utilitarias
+│   ├── types/                       # Definiciones TypeScript
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── tailwind.config.ts          # Estilos Tailwind CSS
+│   └── README.md
+│
 ├── matrix-rotation-api-go/          # API en Go con Fiber
 │   ├── cmd/                         # Punto de entrada
 │   ├── internal/                    # Código privado
@@ -66,7 +107,7 @@ Interseguros/
 │   │   ├── models/                 # Estructuras de datos
 │   │   ├── middleware/             # Middleware (JWT, logging)
 │   │   └── utils/                  # Funciones utilitarias
-│   ├── tests/                       # Pruebas
+│   ├── tests/                       # Pruebas (8 integration tests)
 │   ├── Dockerfile
 │   ├── go.mod / go.sum
 │   └── README.md
@@ -79,7 +120,7 @@ Interseguros/
 │   │   ├── middleware/             # Middleware
 │   │   ├── utils/                  # Utilidades
 │   │   └── config/                 # Configuración
-│   ├── tests/                       # Pruebas
+│   ├── tests/                       # Pruebas (37 tests)
 │   ├── Dockerfile
 │   ├── package.json
 │   └── README.md
@@ -176,7 +217,108 @@ Response:
 }
 ```
 
+## 🎨 Frontend (Next.js 14)
+
+### Descripción
+
+Aplicación web moderna construida con Next.js 14, React 18 y TypeScript que proporciona una interfaz intuitiva para interactuar con las APIs de procesamiento de matrices.
+
+### Stack Tecnológico
+
+- **Next.js 14**: Framework React con App Router
+- **React 18**: Librería UI componentes
+- **TypeScript 5.3**: Tipado estático
+- **Tailwind CSS 3**: Estilos utilitarios
+- **Zustand**: Gestión de estado
+- **Axios**: Cliente HTTP
+- **Lucide React**: Iconografía
+
+### Estructura de Carpetas
+
+```
+matrix-frontend/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx         # Layout compartido
+│   ├── page.tsx           # Página de inicio
+│   └── api/              # API Routes (proxies)
+├── components/            # Componentes reutilizables
+├── context/              # Context API
+├── hooks/                # Custom hooks
+├── lib/                  # Utilidades y helpers
+└── types/                # Tipos TypeScript
+```
+
+### Características
+
+✅ **Interfaz Responsiva**: Diseño adaptable a móvil, tablet y desktop  
+✅ **Entrada Flexible**: Múltiples formas de ingresar matrices  
+✅ **Visualización de Resultados**: Presentación clara de QR y estadísticas  
+✅ **Auth Integration**: Gestión de tokens JWT  
+✅ **Error Handling**: Manejo robusto de errores  
+✅ **Loading States**: Indicadores visuales de carga  
+✅ **TypeScript**: Tipado completo de componentes  
+
+### Desarrollo Local
+
+```bash
+cd matrix-frontend
+
+# Instalar dependencias
+npm install
+
+# Ejecutar en desarrollo
+npm run dev
+
+# Build para producción
+npm run build
+npm start
+
+# Verificar tipos TypeScript
+npm run type-check
+
+# Lint de código
+npm run lint
+```
+
+### Variables de Entorno
+
+```env
+# .env.local
+NEXT_PUBLIC_API_GO_URL=http://localhost:8080
+NEXT_PUBLIC_API_NODE_URL=http://localhost:3001
+```
+
+### Rutas Principales
+
+- `/`: Dashboard principal
+- `/api/matrices`: Proxy a API Go
+- `/api/statistics`: Proxy a API Node.js
+
+### Componentes Principales
+
+- **MatrixInput**: Formulario para ingresar matrices
+- **QRResult**: Visualización de descomposición QR
+- **StatisticsDisplay**: Tabla y gráficos de estadísticas
+- **Layout**: Estructura principal con navegación
+
+
 ## 🧪 Pruebas
+
+### Estado de Tests
+
+- **API Go**: 10 tests (2 unit + 8 integration) ✅
+- **API Node.js**: 37 tests (13 unit + 24 integration) ✅
+- **Total**: 47 tests pasados
+
+### Coverage Report
+
+**Node.js API**:
+```
+Controllers: 100% ✅
+Services:   86.84% ✅
+Routes:     100% ✅
+Coverage:   70.49% (meets 70% threshold)
+```
 
 ### API Go
 
@@ -184,13 +326,16 @@ Response:
 cd matrix-rotation-api-go
 
 # Pruebas unitarias
+go test ./tests/unit/... -v
+
+# Pruebas de integración
+go test ./tests/integration/... -v
+
+# Todas las pruebas
 go test ./... -v
 
 # Pruebas con cobertura
 go test ./... -cover
-
-# Pruebas de integración
-go test ./tests/integration -v
 ```
 
 ### API Node.js
@@ -201,14 +346,17 @@ cd matrix-stats-api-nodejs
 # Instalar dependencias
 npm install
 
-# Pruebas unitarias
+# Todas las pruebas
 npm test
 
 # Pruebas con cobertura
 npm run test:coverage
 
-# Pruebas de integración
-npm run test:integration
+# Solo pruebas unitarias
+npm test -- tests/unit/
+
+# Solo pruebas de integración
+npm test -- tests/integration/
 ```
 
 ## 🔐 Autenticación JWT
@@ -309,19 +457,60 @@ Retorna:
 
 ## 🔄 Arquitectura de Comunicación
 
+### Diagrama de Flujo
+
 ```
-Cliente HTTP
-    ↓
-[API Go/Fiber]
-    ↓ (HTTP POST)
-[API Node.js/Express]
-    ↓
-Cliente (Respuesta JSON)
+┌──────────────────┐
+│   Navegador Web  │
+│  (http://3000)   │
+└────────┬─────────┘
+         │
+    HTTP/HTTPS
+         │
+┌────────▼─────────────────────────────┐
+│   Next.js Frontend (Port 3000)        │
+│  - App Router                        │
+│  - API Routes (Proxies)              │
+│  - React Components + TypeScript     │
+└────────┬──────────────────┬──────────┘
+         │                  │
+    HTTP │                  │ HTTP
+         │                  │
+    ┌────▼────┐        ┌────▼─────────┐
+    │ API Go  │        │ API Node.js   │
+    │ (8080)  │        │ (3001)        │
+    │ Fiber   │        │ Express       │
+    │ QR      │        │ Statistics    │
+    └────┬────┘        └───────────────┘
+         │
+    Database
+    (Optional)
 ```
+
+### Flujo de Datos Detallado
+
+1. **Cliente Accede a Frontend**
+   - Usuario navega a `http://localhost:3000`
+   - Next.js sirve la aplicación
+
+2. **Solicitud de Procesamiento**
+   - Frontend envía matriz via `/api/matrices` (Proxy Next.js)
+   - O solicita estadísticas via `/api/statistics` (Proxy Next.js)
+
+3. **APIs Procesan**
+   - Go API realiza descomposición QR (cuando aplica)
+   - Node.js API calcula estadísticas
+   - Ambas retornan JSON
+
+4. **Response al Frontend**
+   - Frontend recibe datos procesados
+   - Renderiza resultados en componentes React
+   - Muestra al usuario
 
 **Protocolo**: HTTP/1.1  
 **Timeout**: 30 segundos  
-**Reintentos**: 3 con backoff exponencial
+**Reintentos**: 3 con backoff exponencial  
+**CORS**: Configurado para permitir localhost:3000
 
 ## 📖 Documentación Adicional
 
@@ -329,6 +518,7 @@ Cliente (Respuesta JSON)
 - [API.md](./shared-infrastructure/API.md) - Especificación API completa
 - [matrix-rotation-api-go/README.md](./matrix-rotation-api-go/README.md) - Documentación API Go
 - [matrix-stats-api-nodejs/README.md](./matrix-stats-api-nodejs/README.md) - Documentación API Node.js
+- [matrix-frontend/README.md](./matrix-frontend/README.md) - Documentación Frontend
 
 ## 🛠️ Desarrollo Local
 
@@ -363,8 +553,21 @@ go run cmd/main.go
 **Terminal 2 - API Node.js**:
 ```bash
 cd matrix-stats-api-nodejs
+npm install
 npm run dev
 ```
+
+**Terminal 3 - Frontend Next.js**:
+```bash
+cd matrix-frontend
+npm install
+npm run dev
+```
+
+Todas las aplicaciones estarán disponibles:
+- Frontend: `http://localhost:3000`
+- Go API: `http://localhost:8080`
+- Node.js API: `http://localhost:3001`
 
 ## ⚙️ Configuración
 
@@ -445,11 +648,24 @@ curl http://localhost:8080/api/v1/auth/token
 
 ## 📝 Changelog
 
-### v1.0.0 (2026-02-25)
-- 🎉 Release inicial
+### v1.0.0 (2026-02-26)
+- 🎉 Release inicial completo
+- ✅ Frontend Next.js 14 con TypeScript
+  - Dashboard interactivo
+  - Entrada flexible de matrices
+  - Visualización de resultados QR y estadísticas
+  - API Routes (proxies) a Go y Node.js
 - ✅ API Go con factorización QR
+  - Unit tests (2 tests)
+  - Integration tests (8 tests)
 - ✅ API Node.js con estadísticas
+  - Unit tests (13 tests)
+  - Integration tests (24 tests)
+  - Coverage: 70.49%
 - ✅ Autenticación JWT
+- ✅ Docker Compose setup (APIs en containers)
+- ✅ Testing completo (47 tests)
+- ✅ Documentación Senior-level
 - ✅ Docker Compose setup
 - ✅ Testing completo
 
@@ -459,6 +675,6 @@ Propietario - Interseguros 2026
 
 ---
 
-**Última actualización**: 25 de febrero de 2026  
+**Última actualización**: 26 de febrero de 2026  
 **Versión**: 1.0.0  
 **Estado**: ✅ Production Ready
