@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # API de Go - Rotación de Matrices con Factorización QR
+  matrix-rotation-api:
+    build:
+      context: ../matrix-rotation-api-go
+      dockerfile: Dockerfile
+    container_name: matrix-rotation-api
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      ENVIRONMENT: production
+      NODE_API_URL: http://matrix-stats-api:3001
+      LOG_LEVEL: info
+    depends_on:
+      - matrix-stats-api
+    networks:
+      - matrix-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # API de Node.js - Estadísticas de Matrices
+  matrix-stats-api:
+    build:
+      context: ../matrix-stats-api-nodejs
+      dockerfile: Dockerfile
+    container_name: matrix-stats-api
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      NODE_ENV: production
+      LOG_LEVEL: info
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+    networks:
+      - matrix-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  matrix-network:
+    driver: bridge
+
+volumes:
+  logs:

@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript"
+  ],
+  "rules": {
+    // Los agregué aqui para agilizar el desarrollo, pero se pueden cambiar a medida que se necesite
+    "react/no-unescaped-entities": "warn",
+    "@typescript-eslint/no-explicit-any": "warn"
+  }
+}

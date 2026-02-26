@@ -1,0 +1,14 @@
+# Archivos ignorados en Docker build
+.git
+.gitignore
+.DS_Store
+.env
+.env.local
+tests/
+*.md
+!README.md
+.vscode/
+.idea/
+vendor/
+.coverage
+*.out
