@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { TokenResponse, ApiResponse, StatisticsResult, QRResult } from '@/types/api';
+import { StatisticsResult, QRResult } from '@/types/api';
 
 class ApiClient {
   private goToken: string | null = null;
@@ -8,7 +8,7 @@ class ApiClient {
   /**
    * Obtener token JWT del API de Go (via proxy)
    */
-  async getGoToken(): Promise<string> {
+  async getGoToken(): Promise<string | null> {
     if (this.goToken) return this.goToken;
 
     try {
