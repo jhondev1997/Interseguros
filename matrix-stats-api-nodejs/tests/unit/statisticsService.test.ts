@@ -48,7 +48,7 @@ describe('statisticsService', () => {
     });
 
     it('should reject empty matrices array', () => {
-      const matrices: typeof MatricesInput = { matrices: [] };
+      const matrices = { matrices: [] };
 
       expect(() => {
         calculateStatistics(matrices.matrices);
