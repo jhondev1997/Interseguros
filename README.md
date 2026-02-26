@@ -1,8 +1,8 @@
-# Sistema de Procesamiento de Matrices - Solución Empresarial
+# Sistema de Procesamiento de Matrices - Solución coding challenge Fullstack
 
 ## 🎯 Descripción del Proyecto
 
-Solución integral de alto rendimiento para procesamiento y análisis de matrices mediante una arquitectura moderna de tres capas: frontend interactivo, dos APIs independientes que colaboran y orquestación mediante Docker. Implementa la descomposición QR (factorización QR) en una API construida con Go/Fiber y análisis estadístico avanzado en una API con Node.js/Express, con una interfaz web profesional en Next.js 14.
+Desarrollo del coding challenge fullstack, con solución integral de alto rendimiento para procesamiento y análisis de matrices mediante una arquitectura moderna de tres capas: frontend interactivo, dos APIs independientes que colaboran y orquestación mediante Docker. Implementa la descomposición QR (factorización QR) en una API construida con Go/Fiber y análisis estadístico avanzado en una API con Node.js/Express, con una interfaz web profesional en Next.js 14.
 
 ### Características Principales
 
