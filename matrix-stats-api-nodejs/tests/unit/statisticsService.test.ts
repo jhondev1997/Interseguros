@@ -3,8 +3,7 @@ import {
   checkIfDiagonal,
   roundToDecimals,
   validateMatricesInput,
-  MatricesInput,
-} from '../../../src/services/statisticsService';
+} from '../../src/services/statisticsService';
 
 describe('statisticsService', () => {
   describe('calculateStatistics', () => {
