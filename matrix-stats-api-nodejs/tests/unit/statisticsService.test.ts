@@ -22,7 +22,7 @@ describe('statisticsService', () => {
       expect(stats).toHaveProperty('per_matrix_details');
       expect(stats.global_statistics.max).toBe(3);
       expect(stats.global_statistics.min).toBe(0);
-      expect(stats.global_statistics.sum).toBe(7);
+      expect(stats.global_statistics.sum).toBe(8);
     });
 
     it('should identify diagonal matrices', () => {

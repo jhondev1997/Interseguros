@@ -78,29 +78,31 @@ app.use((_req: Request, res: Response) => {
 // Error Handler
 app.use(errorHandler);
 
-// Iniciar servidor
-const PORT = config.port;
+// Iniciar servidor solo si se ejecuta directamente (no en tests)
+if (require.main === module) {
+  const PORT = config.port;
 
-const server = app.listen(PORT, () => {
-  logger.info(`Matrix Statistics API started on port ${PORT}`);
-  logger.info(`Environment: ${config.environment}`);
-});
-
-// Graceful shutdown
-process.on('SIGINT', () => {
-  logger.info('SIGINT signal received: closing HTTP server');
-  server.close(() => {
-    logger.info('HTTP server closed');
-    process.exit(0);
+  const server = app.listen(PORT, () => {
+    logger.info(`Matrix Statistics API started on port ${PORT}`);
+    logger.info(`Environment: ${config.environment}`);
   });
-});
 
-process.on('SIGTERM', () => {
-  logger.info('SIGTERM signal received: closing HTTP server');
-  server.close(() => {
-    logger.info('HTTP server closed');
-    process.exit(0);
+  // Graceful shutdown
+  process.on('SIGINT', () => {
+    logger.info('SIGINT signal received: closing HTTP server');
+    server.close(() => {
+      logger.info('HTTP server closed');
+      process.exit(0);
+    });
   });
-});
+
+  process.on('SIGTERM', () => {
+    logger.info('SIGTERM signal received: closing HTTP server');
+    server.close(() => {
+      logger.info('HTTP server closed');
+      process.exit(0);
+    });
+  });
+}
 
 export default app;
